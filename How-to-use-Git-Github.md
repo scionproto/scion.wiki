@@ -82,4 +82,4 @@ You can then assign the pull request to one or more reviewers, which will get no
 You can then pull the updated master branch into your local master branch with `git pull` and optionally delete the other branch.
 
 ## Final Comments
-Git is a very powerful tool and this tutorial barely scratches the surface. It just presents the most common use case, but it should get you started. Please use the vast amount of really good git and github resources on the web. Also feel free to contact me (Sam) if you run into issues related to git/github.
+Git is a very powerful tool and this tutorial barely scratches the surface. It just presents the most common use case, but it should get you started. Please use the vast amount of really good git and github resources on the web (e.g http://git-scm.com/book). Also feel free to contact me (Sam) if you run into issues related to git/github.
