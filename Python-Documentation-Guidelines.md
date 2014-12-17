@@ -30,9 +30,10 @@ folders, which specify the contents and the structure of the documentation.
 # Documentation Guidelines
 
 This is the main part of the article describing the documentation guidelines for
-the code you write as part of the SCION project. All modules, classes, and
-functions should be documented. **Note: use the documentation style described
-below, _not_ the style in Google's Python style guide!**
+the code you write as part of the SCION project. All [modules](#mod),
+[classes](#class), and [functions](#func) should be documented. **Note: use the
+documentation style described below, _not_ the style in Google's Python style
+guide!**
 
 All Sphinx documentation is enclosed in a pair of triple quotes (`"""`). The
 general format used is
@@ -50,7 +51,7 @@ indent using 3 spaces. In most cases Sphinx should properly display the
 documentation even if you forget to use 3 spaces, but try to check that you use
 3 spaces for indentation within documentation.
 
-## Module Documentation
+## Module Documentation <a name="mod"></a>
 
 Module documentation describes a single `.py` file. If a module cannot be
 summarized in a single sentence, then you may want to consider splitting the
@@ -64,7 +65,7 @@ following format:
     Description of the module.
     """
 
-## Class Documentation
+## Class Documentation <a name="class"></a>
 
 Classes use a similar docstring style to modules, but also add special
 documentation to describe member variables. It is likely that your class will
@@ -77,14 +78,15 @@ the following format:
 
 If you write a basic type such as `int`, Sphinx will automatically detect this
 and link the documentation to the Python documentation for integer types. If you
-use a different type, then you must write it in the form ``:class:`<classname>` ``.
+use a different type, then you must write it in the form ``:class:`<classname>`
+``.
 
 Some classes will also have _class variables_, which are associated with the
 class itself (similarly to static variables in languages such as Java). Class
 variables are described using the `cvar` directive, and is written in exactly
 the same format as above (but with `cvar` in place of `ivar`).
 
-## Function Documentation
+## Function Documentation <a name="func"></a>
 
 Documentation for functions follow a similar style as for classes but document
 parameters and return values instead of instance or class variables. You should
@@ -113,11 +115,11 @@ happy to fix it.
 
 Here are some additional resources on Sphinx, ReST, and documentation in general:
 
-* [Documenting Your Project Using Sphinx](https://pythonhosted.org/an_example_pypi_project/sphinx.html)
-
+* [Documenting Your Project Using
+  Sphinx](https://pythonhosted.org/an_example_pypi_project/sphinx.html)
+* [Quick
+  reStructuredText](http://docutils.sourceforge.net/docs/user/rst/quickref.html)
 
 # TODOs
-
-ReST guides
 
 Examples from SCION documentation
