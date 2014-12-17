@@ -1,18 +1,21 @@
 # Documentation Framework
 
-We use Sphinx for Python documentation in SCION. Sphinx is based on the ReST
-markup language and supports many useful features for documentation purposes. If
-you want to see a good example of Sphinx-based documentation, take a look at the
-Python documentation.
+We use Sphinx for Python documentation in SCION.
+[Sphinx](http://sphinx-doc.org/) is based on the [ReST markup
+language](http://docutils.sourceforge.net/rst.html) and supports many useful
+features for documentation purposes. If you want to see a good example of
+Sphinx-based documentation, take a look at the [Python
+documentation](https://docs.python.org/3/).
 
-We use a Sphinx extension called Autosphinx, which automatically extracts
+We use a Sphinx extension called
+[Autodoc](http://sphinx-doc.org/ext/autodoc.html), which automatically extracts
 information from docstrings in order to generate the documentation pages. Thus
 in contrast to some other Sphinx-documented projects you may see, there is no
 need to write the documentation in a separate file. However, there are separate
-files (described in the "Repository Structure" section below) to control the
-display of the documentation.
+files (described in the [Repository Structure](#repo) section below) to control
+the display of the documentation.
 
-# Repository Structure
+# Repository Structure <a name="repo"></a>
 
 The `sphinx-doc/` folder contains all documentation-related files. In this
 folder, you will find the Makefile for the documentation, which allows you to
@@ -74,7 +77,7 @@ the following format:
 
 If you write a basic type such as `int`, Sphinx will automatically detect this
 and link the documentation to the Python documentation for integer types. If you
-use a different type, then you must write it in the form `:class:\`<classname>\``.
+use a different type, then you must write it in the form ``:class:`<classname>` ``.
 
 Some classes will also have _class variables_, which are associated with the
 class itself (similarly to static variables in languages such as Java). Class
@@ -108,10 +111,13 @@ write "**Calculate** the minimum value..."
 If any part of this guide is unclear, please contact me and let me know. I'll be
 happy to fix it.
 
+Here are some additional resources on Sphinx, ReST, and documentation in general:
+
+* [Documenting Your Project Using Sphinx](https://pythonhosted.org/an_example_pypi_project/sphinx.html)
+
+
 # TODOs
 
-Sphinx/ReST guides
+ReST guides
 
 Examples from SCION documentation
-
-Links
