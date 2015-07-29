@@ -14,7 +14,10 @@ git clone git@github.com:<username>/scion.git
 
 (If you have authentication setup correctly, you won't be prompted for a password.)
 
-This will initialize a git repository on your local machine and pull everything from your forked personal repository in there.
+This will initialize a git repository on your local machine and pull everything from your forked personal repository in there. It's also highly recommended to configure the `git push` behaviour to the newer, more predictable setting:
+```
+git config --global push.default simple
+```
 
 ## Keeping your personal fork up to date
 In order to keep your personal fork in sync with the main repository, you need to do add the main repo as new remote repo in your local clone. Github's [guide for this](https://help.github.com/articles/configuring-a-remote-for-a-fork/) is pretty straightforward, but can be summarised as:
