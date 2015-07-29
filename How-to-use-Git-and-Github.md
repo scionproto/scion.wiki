@@ -1,22 +1,20 @@
+## Setting up github auth
+Interacting with github using git will require you to authenticate every time. In order to make your life easier, we strongly suggest setting up automated authentication. One method is via ssh-keys; github has a nice [doc on how to set it up](https://help.github.com/articles/generating-ssh-keys/). If you are using Mac OS, `git config --global credential.helper osxkeychain` will use the OSX Keychain to remember your password.
+
+## Forking the repository
+The first step is to make your own person fork of the main repository. You can do this by going to https://github.com/netsec-ethz/scion/, and clicking the 'Fork' button on the top right, and then choosing your own personal repository.
+
+This gives you a complete copy of the main scion repo, in which are you free to make changes without affecting anyone else. The only downside to this is that you have a little extra work to do to keep it up to date with the main repo. This is covered below.
+
 ## Cloning the repository
-The first step is to clone the git repository to your local machine. You can do this with
-
-`git clone https://github.com/netsec-ethz/scion.git <local dir>`
-
-Git will ask you for your credentials (which Pawel needs to authorize first). This will initialize a git repository on your local machine and pull everything from the remote repository (the one hosted on github) in there.
-
-Git will ask you for your credentials for any operation that involves the remote repository. To store your credentials you can use
-
-`git config --global credential.helper osxkeychain`
-
-on Mac OSX or use gnome-keyring on Linux (commands necessary for Ubuntu)
-
+Now that you have your own fork, the next step is to clone it to your local machine (the equivalent of 'svn checkout'):
 ```
-sudo apt-get install libgnome-keyring-dev
-cd /usr/share/doc/git/contrib/credential/gnome-keyring
-sudo make
-git config --global credential.helper /usr/share/doc/git/contrib/credential/gnome-keyring/git-credential-gnome-keyring
+git clone git@github.com:<username>/scion.git
 ```
+
+(If you have authentication setup correctly, you won't be prompted for a password.)
+
+This will initialize a git repository on your local machine and pull everything from the remote repository (the one hosted on github) in there.
 
 ## Basic Git/Github Workflow
 Git has many powerful features, but the one you will probably use most are branches. You can think of branches as a different version of your project, however, they are much more lightweight than their SVN counterparts and therefore heavily used in your everyday workflow. 
