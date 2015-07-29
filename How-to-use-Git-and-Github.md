@@ -7,14 +7,14 @@ The first step is to make your own person fork of the main repository. You can d
 This gives you a complete copy of the main scion repo, in which are you free to make changes without affecting anyone else. The only downside to this is that you have a little extra work to do to keep it up to date with the main repo. This is covered below.
 
 ## Cloning the repository
-Now that you have your own fork, the next step is to clone it to your local machine (the equivalent of 'svn checkout'):
+Now that you have your own fork, the next step is to clone it to your local machine (the equivalent of `svn checkout`):
 ```
 git clone git@github.com:<username>/scion.git
 ```
 
 (If you have authentication setup correctly, you won't be prompted for a password.)
 
-This will initialize a git repository on your local machine and pull everything from the remote repository (the one hosted on github) in there.
+This will initialize a git repository on your local machine and pull everything from your forked personal repository in there.
 
 ## Basic Git/Github Workflow
 Git has many powerful features, but the one you will probably use most are branches. You can think of branches as a different version of your project, however, they are much more lightweight than their SVN counterparts and therefore heavily used in your everyday workflow. 
