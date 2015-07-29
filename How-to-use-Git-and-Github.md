@@ -24,7 +24,8 @@ git remote add upstream git@github.com:netsec-ethz/scion.git
 Now that you have this setup, the [procedure for doing the sync](https://help.github.com/articles/syncing-a-fork/) is pretty straight-forward:
 
 1. Fetch the changes from the main repo: `git fetch upstream`
-1. Merge the upstream changes into your main branch: `git merge upstream/master master`
+1. Switch to your master branch: `git checkout master`
+1. Merge the upstream changes into your main branch: `git merge upstream/master`
 1. Push the changes to your github fork: `git push`
 
 ## Basic Git/Github Workflow
