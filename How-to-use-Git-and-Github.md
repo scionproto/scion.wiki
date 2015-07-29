@@ -16,6 +16,17 @@ git clone git@github.com:<username>/scion.git
 
 This will initialize a git repository on your local machine and pull everything from your forked personal repository in there.
 
+## Keeping your personal fork up to date
+In order to keep your personal fork in sync with the main repository, you need to do add the main repo as new remote repo in your local clone. Github's [guide for this](https://help.github.com/articles/configuring-a-remote-for-a-fork/) is pretty straightforward, but can be summarised as:
+```
+git remote add upstream git@github.com:netsec-ethz/scion.git
+```
+Now that you have this setup, the [procedure for doing the sync](https://help.github.com/articles/syncing-a-fork/) is pretty straight-forward:
+
+1. Fetch the changes from the main repo: `git fetch upstream`
+1. Merge the upstream changes into your main branch: `git merge upstream/master master`
+1. Push the changes to your github fork: `git push`
+
 ## Basic Git/Github Workflow
 Git has many powerful features, but the one you will probably use most are branches. You can think of branches as a different version of your project, however, they are much more lightweight than their SVN counterparts and therefore heavily used in your everyday workflow. 
 
