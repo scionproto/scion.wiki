@@ -70,9 +70,30 @@ Pull Requests are a powerful tool provided by github mainly to review code befor
 
 In order to create a pull request you need to push your branch containing the new code to the github repository (as explained above). This new branch will now show up in the web interface (under 'branches' on the main repository page). From there you can click on 'New pull request' where you can add a description and check what's included in the pull request. 
 
-You can then assign the pull request to one or more reviewers, which will get notified to do a code review. After the review is done there is a button 'Merge pull request', which will merge the changes into the master branch (if possible) and you can then choose to delete the branch. You can only merge into the master branch if you have sufficient privileges (speak to Pawel if there are any issues).
+You can then assign the pull request to one or more reviewers, which will get notified to do a code review.
 
-You should then update your local master branch following the [above instructions](#keeping-your-personal-fork-up-to-date), and optionally delete your development branch.
+### Code reviews
+Github's code review interface is fairly basic, and is missing some key features. To compensate for this, we're using an external helper, [codereviewhub.com](codereviewhub.com). This integrates into the github comment feature, and keeps track of comments that have been addressed or not. All comment threads are presented as 'tasks' in the PR description. When the reviewer is happy a task is complete, they mark it by commenting :+1: in that thread. When all tasks are complete, your code is probably ready to be merged.
+
+At this stage, make sure that your PR only contains a single commit, and has a meaningful description. Assuming you've been following the [best practices](#best-practices) below, here's how to squash multiple commits into a single one:
+
+1. On your dev branch, run `git rebase -i master`
+1. Leave the first commit as `pick`, change all the rest to `s` (or `squash`)
+1. Save and exit your editor
+1. Resolve any merge conflicts, and continue the rebase (repeat until done).
+
+To change a commit description, use `git commit --amend`.
+
+**Note**: both of these actions rewrite history, so `git push` afterwards will require the `-f` flag.
+
+Once your reviewer has merged your code, you should update your local master branch following the [above instructions](#keeping-your-personal-fork-up-to-date), and optionally delete your development branch.
+
+## Best practices
+1. Keep your local master branch synced with the main repo.
+1. Keep your development branch(es) rebased on master.
+1. Commit to your dev branch frequently (and push it to your fork), but squash it to a single commit before sending a PR.
+1. Each PR should be self-contained (as much as possible), have a description that covers all the changes in it, and always leave the tree in a working state.
+1. If you have any git problems, ping someone on the IRC channel for help. Don't suffer alone :)
 
 ## Final Comments
 Git is a very powerful tool and this tutorial barely scratches the surface. It just presents the most common use case, but it should get you started. Please use the vast amount of really good git and github resources on the web (e.g http://git-scm.com/book). Also feel free to contact me (Sam) if you run into issues related to git/github.
