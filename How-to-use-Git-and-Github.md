@@ -62,29 +62,9 @@ Note, so far the new branch we created exists only in the local repository. The 
 ```
 git push -u origin bufferOverflowFix
 ```
-_origin_ is the original remote repository. I will explain shortly how we can create a _pull request_ to initiate a code review, but lets finish this example first.
+_origin_ is your fork of the main repository.
 
-For small changes and bugfixes, where we think we don't need a code review (use common sense), we can skip the step with pushing the newly created branch to the remote repository. Instead we merge the new branch into the master branch and then push the changes to the remote repository (again this is not suggested for large changes).
-```
-git checkout master
-git merge bufferOverflowFix
-```
-This will switch to the master branch and try to merge the changes made in bufferOverflowFix into the master branch. In case there are conflicts, that can't be automatically resolved by git (git is really powerful in that regard), you will have to manually resolve them. Please refer to http://githowto.com/resolving_conflicts to see how to do that.
 
-Since we only work in our local clone of the remote repository, we now have to push the changes in the master branch to the remote repository. But before we do that we should first check whether someone else pushed any changes to the master branch. This can be done with 
-```
-git pull
-```
-In case there are any conflicts we need to resolve them now. Afterwards we push our local master branch to the remote repository
-```
-git push origin master
-```
-Note, we don't need the -u switch, since the master branch already exists in the remote repository. Only use -u if you push a newly created local branch to the remote repository.
-
-We can now delete the `bufferOverflowFix` branch.
-```
-git branch -d bufferOverflowFix
-```
 ### Pull Requests
 Pull Requests are a powerful tool provided by github mainly to review code before it is merged to the main branch.
 
@@ -92,7 +72,7 @@ In order to create a pull request you need to push your branch containing the ne
 
 You can then assign the pull request to one or more reviewers, which will get notified to do a code review. After the review is done there is a button 'Merge pull request', which will merge the changes into the master branch (if possible) and you can then choose to delete the branch. You can only merge into the master branch if you have sufficient privileges (speak to Pawel if there are any issues).
 
-You can then pull the updated master branch into your local master branch with `git pull` and optionally delete the other branch.
+You should then update your local master branch following the [above instructions](#keeping-your-personal-fork-up-to-date), and optionally delete your development branch.
 
 ## Final Comments
 Git is a very powerful tool and this tutorial barely scratches the surface. It just presents the most common use case, but it should get you started. Please use the vast amount of really good git and github resources on the web (e.g http://git-scm.com/book). Also feel free to contact me (Sam) if you run into issues related to git/github.
