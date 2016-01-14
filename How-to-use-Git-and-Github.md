@@ -28,7 +28,7 @@ Now that you have this setup, the [procedure for doing the sync](https://help.gi
 
 1. Fetch the changes from the main repo: `git fetch upstream`
 1. Switch to your master branch: `git checkout master`
-1. Merge the upstream changes into your main branch: `git merge upstream/master`
+1. Merge the upstream changes into your main branch: `git merge --ff-only upstream/master`
 1. Push the changes to your github fork: `git push`
 
 ## Basic Git/Github Workflow
