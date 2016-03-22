@@ -31,6 +31,8 @@ Now that you have this setup, the [procedure for doing the sync](https://help.gi
 1. Merge the upstream changes into your main branch: `git merge --ff-only upstream/master`
 1. Push the changes to your github fork: `git push`
 
+[Here is a simple script](https://gist.github.com/kormat/2bd88d965497bc54c988) to automate this.
+
 ## Basic Git/Github Workflow
 Git has many powerful features, but the one you will probably use most are branches. You can think of branches as a different version of your project, however, they are much more lightweight than their SVN counterparts and therefore heavily used in your everyday workflow. 
 
