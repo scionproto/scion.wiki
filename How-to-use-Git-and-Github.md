@@ -1,5 +1,5 @@
 ## Setting up github auth
-Interacting with github using git will require you to authenticate every time. In order to make your life easier, we strongly suggest setting up automated authentication. One method is via ssh-keys; github has a nice [doc on how to set it up](https://help.github.com/articles/generating-ssh-keys/). If you are using Mac OS, `git config --global credential.helper osxkeychain` will use the OSX Keychain to remember your password.
+Interacting with github using git will require you to authenticate every time. In order to make your life easier, we strongly suggest setting up automated authentication using an ssh-key. Github has a nice [doc on how to set it up](https://help.github.com/articles/generating-ssh-keys/). If you are using Mac OS, `git config --global credential.helper osxkeychain` will use the OSX Keychain to remember your password.
 
 ## Forking the repository
 The first step is to make your own person fork of the main repository. You can do this by going to https://github.com/netsec-ethz/scion/, and clicking the 'Fork' button on the top right, and then choosing your own personal repository.
@@ -75,7 +75,7 @@ In order to create a pull request you need to push your branch containing the ne
 You can then assign the pull request to one or more reviewers, which will get notified to do a code review.
 
 ### Code reviews
-Github's code review interface is fairly basic, and is missing some key features. To compensate for this, we're using an external helper, [codereviewhub.com](codereviewhub.com). This integrates into the github comment feature, and keeps track of comments that have been addressed or not. All comment threads are presented as 'tasks' in the PR description. When the reviewer is happy a task is complete, they mark it by commenting :+1: in that thread. When all tasks are complete, your code is probably ready to be merged.
+Github's code review interface is fairly basic, and is missing some key features. To compensate for this, we're using an external review system, [reviewable.io](reviewable.io). This integrates into the github PR, and keeps track of comments that have been addressed or not. When all issues pointed out by your reviewer are fixed, your code is probably ready to be merged.
 
 At this stage, make sure that your PR only contains a single commit, and has a meaningful description. Assuming you've been following the [best practices](#best-practices) below, here's how to squash multiple commits into a single one:
 
@@ -94,8 +94,9 @@ Once your reviewer has merged your code, you should update your local master bra
 1. Keep your local master branch synced with the main repo.
 1. Keep your development branch(es) rebased on master.
 1. Commit to your dev branch frequently (and push it to your fork), but squash it to a single commit before sending a PR.
+1. Incremental updates to a PR should be separate commits, as this allows reviewers to see what has changed.
 1. Each PR should be self-contained (as much as possible), have a description that covers all the changes in it, and always leave the tree in a working state.
-1. If you have any git problems, ping someone on the IRC channel for help. Don't suffer alone :)
+1. If you have any git problems, ping someone on the slack channel for help. Don't suffer alone :)
 
 ## Final Comments
 Git is a very powerful tool and this tutorial barely scratches the surface. It just presents the most common use case, but it should get you started. Please use the vast amount of really good git and github resources on the web (e.g http://git-scm.com/book). Also feel free to contact me (Sam) if you run into issues related to git/github.
