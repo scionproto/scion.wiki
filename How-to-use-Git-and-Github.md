@@ -9,6 +9,7 @@ This gives you a complete copy of the main scion repo, in which are you free to 
 ## Cloning the repository
 Now that you have your own fork, follow the steps in the [README](https://github.com/netsec-ethz/scion/blob/master/README.md) to set up your Go workspace. When you get to the point of cloning the repository, use the directory the README indicates, but clone your own fork into it instead:
 ```
+cd "$GOPATH/src/github.com/netsec-ethz"
 git clone --recursive git@github.com:<username>/scion
 ```
 
