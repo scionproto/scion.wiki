@@ -7,9 +7,9 @@ The first step is to make your own person fork of the main repository. You can d
 This gives you a complete copy of the main scion repo, in which are you free to make changes without affecting anyone else. The only downside to this is that you have a little extra work to do to keep it up to date with the main repo. This is covered below.
 
 ## Cloning the repository
-Now that you have your own fork, the next step is to clone it to your local machine (the equivalent of `svn checkout`):
+Now that you have your own fork, follow the steps in the [README](https://github.com/netsec-ethz/scion/blob/master/README.md) to set up your Go workspace. When you get to the point of cloning the repository, use the directory the README indicates, but clone your own fork into it instead:
 ```
-git clone git@github.com:<username>/scion.git
+git clone --recursive git@github.com:<username>/scion
 ```
 
 (If you have authentication setup correctly, you won't be prompted for a password.)
