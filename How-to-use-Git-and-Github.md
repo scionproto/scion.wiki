@@ -2,14 +2,14 @@
 Interacting with github using git will require you to authenticate every time. In order to make your life easier, we strongly suggest setting up automated authentication using an ssh-key. Github has a nice [doc on how to set it up](https://help.github.com/articles/generating-ssh-keys/). If you are using Mac OS, `git config --global credential.helper osxkeychain` will use the OSX Keychain to remember your password.
 
 ## Forking the repository
-The first step is to make your own person fork of the main repository. You can do this by going to https://github.com/netsec-ethz/scion/, and clicking the 'Fork' button on the top right, and then choosing your own personal repository.
+The first step is to make your own person fork of the main repository. You can do this by going to https://github.com/scionproto/scion/, and clicking the 'Fork' button on the top right, and then choosing your own personal repository.
 
 This gives you a complete copy of the main scion repo, in which are you free to make changes without affecting anyone else. The only downside to this is that you have a little extra work to do to keep it up to date with the main repo. This is covered below.
 
 ## Cloning the repository
-Now that you have your own fork, follow the steps in the [README](https://github.com/netsec-ethz/scion/blob/master/README.md) to set up your Go workspace. When you get to the point of cloning the repository, use the directory the README indicates, but clone your own fork into it instead:
+Now that you have your own fork, follow the steps in the [README](https://github.com/scionproto/scion/blob/master/README.md) to set up your Go workspace. When you get to the point of cloning the repository, use the directory the README indicates, but clone your own fork into it instead:
 ```
-cd "$GOPATH/src/github.com/netsec-ethz"
+cd "$GOPATH/src/github.com/scionproto"
 git clone --recursive git@github.com:<username>/scion
 ```
 
@@ -23,7 +23,7 @@ git config --global push.default simple
 ## Keeping your personal fork up to date
 In order to keep your personal fork in sync with the main repository, you need to do add the main repo as new remote repo in your local clone. Github's [guide for this](https://help.github.com/articles/configuring-a-remote-for-a-fork/) is pretty straightforward, but can be summarised as:
 ```
-git remote add upstream git@github.com:netsec-ethz/scion.git
+git remote add upstream git@github.com:scionproto/scion.git
 ```
 Now that you have this setup, the [procedure for doing the sync](https://help.github.com/articles/syncing-a-fork/) is pretty straight-forward:
 
