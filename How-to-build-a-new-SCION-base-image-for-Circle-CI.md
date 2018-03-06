@@ -6,5 +6,5 @@ This should show something like: `scionproto/scion_base   pending             b9
 5. Tag the new image (using the image ID) with the name of your PR: `docker tag b9dbb78cf80b scionproto/scion_base:prXXXX`
 6. Push the new base image to docker hub: `docker push scionproto/scion_base:prXXXX`
 7. Update `.circleci/config.yml` with the new image hash (last line of the output of step 6)
-8. Once the PR gets merged, tag the image with the 'latest' label and push: `docker tag b9dbb78cf80b scionproto/scion_base:latest && docker push scionproto/scion_base:latest`
+8. Once the PR gets lgtm'd and just before merging, tag the image with the 'latest' label and push: `docker tag b9dbb78cf80b scionproto/scion_base:latest && docker push scionproto/scion_base:latest`
 9. Cleanup the image tagged with `prXXXX` by visiting https://hub.docker.com/r/scionproto/scion_base/tags/ and delete the corresponding image.
