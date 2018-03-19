@@ -19,7 +19,7 @@ AS numbering is globally unique, and uses a superset of the existing BGP AS numb
 | 1 - 4294967295 (2<sup>32</sup>-1) | BGP AS numbers [2]. If a BGP AS deploys SCION, it has the same AS number for both BGP and SCION. |
 | 4294967296 (2<sup>32</sup>) | Reserved. |
 | 4294967297 - 4294967399 | (102 ASes) Reserved for documentation and sample code [0]. |
-| 4294967400 - 4299999999 | (roughly 5 million ASes) Reserved for Private Use [1]. They can be used for testing and private deployments. |
+| 4294967400 - 4299999999 | (roughly 5 million ASes) Reserved for Private Use [1]. They can be used for testing and private deployments. It is recommended to assign private-use AS numbers starting from 4295000000 for easier human consumption. |
 | 4300000000 - 281474976710654 (2<sup>48</sup>-2) | SCION-only ASes (i.e. ASes that are created for SCION, and aren’t existing BGP ASes). |
 | 281474976710655 (2<sup>48</sup>-1) | Reserved. |
 
