@@ -11,7 +11,16 @@ This page outlines the numbering scheme for SCION ISD and AS numbers. An ISD-AS 
 | 4096 - 65535 | Reserved. |
 
 ## AS numbers
-AS numbering is globally unique, and uses a super-set of the existing BGP AS numbering scheme [2]. AS numbers can be formatted either as a normal decimal (e.g. `4294967400`) or with `_` thousand separators (e.g. `4_294_967_400`). The latter is preferred for human consumption, and is used in the table below.
+AS numbering is globally unique, and uses a super-set of the existing BGP AS numbering scheme [2].
+
+### Formatting
+The default formatting for AS numbers is very similar to IPv6 ([summary](https://en.wikipedia.org/wiki/IPv6_address#Recommended_representation_as_text), [RFC 5952](https://tools.ietf.org/html/rfc5952)). It uses a 16-bit `:`-separated lower-case hex encoding with leading 0's ommitted: `0:0:0` to `ffff:ffff:ffff`. 
+
+**N.b.** that the `::` zero-compression feature of IPv6 is _not_ legal. It has very limited use in a 48-bit address space, and would just add an extra complication for very little gain.
+
+As `:` isn't a legal filename character on both windows and mac platforms, a file/directory name that contains an AS number should use `_` as a separator instead. E.g. a dir for `1-11:bc:1c` could be `ISD1-AS11_bc_1c`.
+
+In order to provide easy comparison with BGP AS numbers, any AS number in the BGP AS range (1 - 2<sup>32</sup>-1) is represented as _decimal_. While it is legal to write a BGP AS number using the SCION AS syntax, programs should always use the decimal representation for display. E.g. if a program receives `0:1:f` it would display it as `65551`.
 
 | AS | Description |
 |----|-------------|
