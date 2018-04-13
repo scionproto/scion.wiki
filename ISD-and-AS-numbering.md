@@ -1,6 +1,9 @@
-This page outlines the numbering scheme for SCION ISD and AS numbers. An ISD-AS number is 64-bits, with the top 16 bits indicating the ISD, and the bottom 48 bits indicating the AS.
+This page outlines the numbering scheme for SCION ISD and AS numbers. An ISD-AS number is 64-bits, with the top 16 bits indicating the ISD, and the bottom 48 bits indicating the AS. The text representation uses a `-`-separator between the ISD and AS numbers. E.g. `4-0:1:f`.
 
 ## ISD numbers
+### Formatting
+ISD numbers are formatted as decimal.
+### Allocations
 |ISD | Description |
 |----|-------------|
 | 0 | The wildcard ISD. |
