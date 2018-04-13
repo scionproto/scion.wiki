@@ -22,6 +22,7 @@ As `:` isn't a legal filename character on both windows and mac platforms, a fil
 
 In order to provide easy comparison with BGP AS numbers, any AS number in the BGP AS range (1 - 2<sup>32</sup>-1) is represented as _decimal_. While it is legal to write a BGP AS number using the SCION AS syntax, programs should always use the decimal representation for display. E.g. if a program receives `0:1:f` it would display it as `65551`.
 
+### Allocations
 | AS | Description |
 |----|-------------|
 | 0 | The wildcard AS. |
