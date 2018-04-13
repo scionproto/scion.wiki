@@ -1,4 +1,4 @@
-This page outlines the numbering scheme for SCION ISD and AS numbers. An ISD-AS number is 64-bits, with the top 16 bits indicating the ISD, and the bottom 48 bits indicating the AS. The text representation uses a `-`-separator between the ISD and AS numbers. E.g. `4-0:1:f`.
+This page outlines the numbering scheme for SCION ISD and AS numbers. An ISD-AS number is 64-bits, with the top 16 bits indicating the ISD, and the bottom 48 bits indicating the AS. The text representation uses a `-`-separator between the ISD and AS numbers. E.g. `4-ff00:1:f`.
 
 ## ISD numbers
 ### Formatting
@@ -23,18 +23,19 @@ The default formatting for AS numbers is very similar to IPv6 ([summary](https:/
 
 As `:` isn't a legal filename character on both windows and mac platforms, a file/directory name that contains an AS number should use `_` as a separator instead. E.g. a dir for `1-11:bc:1c` could be `ISD1-AS11_bc_1c`.
 
-In order to provide easy comparison with BGP AS numbers, any AS number in the BGP AS range (1 - 2<sup>32</sup>-1) is represented as _decimal_. While it is legal to write a BGP AS number using the SCION AS syntax, programs should always use the decimal representation for display. E.g. if a program receives `0:1:f` it would display it as `65551`.
+In order to provide easy comparison with BGP AS numbers, any AS number in the BGP AS range (0 - 2<sup>32</sup>-1) is represented as _decimal_. While it is legal to write a BGP AS number using the SCION AS syntax, programs should always use the decimal representation for display. E.g. if a program receives `0:1:f` it would display it as `65551`.
 
 ### Allocations
-| AS | Description |
-|----|-------------|
-| 0 | The wildcard AS. |
-| 1 - 4_294_967_295 (2<sup>32</sup>-1) | BGP AS numbers [2]. If a BGP AS deploys SCION, it has the same AS number for both BGP and SCION. |
-| 4_294_967_296 (2<sup>32</sup>) | Reserved. |
-| 4_294_967_297 - 4_294_967_399 | (102 ASes) Reserved for documentation and sample code [0]. |
-| 4_294_967_400 - 4_299_999_999 | (roughly 5 million ASes) Reserved for Private Use [1]. They can be used for testing and private deployments. It is recommended to assign private-use AS numbers starting from 4_295_000_000 for easier human consumption. |
-| 4_300_000_000 - 281_474_976_710_654 (2<sup>48</sup>-2) | SCION-only ASes (i.e. ASes that are created for SCION, and aren’t existing BGP ASes). |
-| 281_474_976_710_655 (2<sup>48</sup>-1) | Reserved. |
+| AS | Size | Description |
+|-|-|-|
+| 0 | 1 | The wildcard AS. |
+| 1 - 4294967295 (~`0:0:0/16`) | ~4.3 bil | 32-bit BGP AS numbers [2], formatted as decimal. If a BGP AS deploys SCION, it has the same AS number for both BGP and SCION. |
+| `1:0:0` | 1 | Reserved. |
+| `2:0:0/16` | ~4.3 bil | SCION-only ASes (i.e. ASes that are created for SCION, and aren’t existing BGP ASes). |
+| `ff00:0:0/32` | 65535 | Reserved for documentation and test/sample code [0]. |
+| `ffaa:0:0/24` | ~16.8 mil | Reserved for Private Use [1]. They can be used for testing/private deployments. |
+| `ffff:ffff:ffff` | 1 | Reserved. |
+The rest of the space is currently unallocated.
 
 * [0] Analogous to http://www.iana.org/go/rfc5398
 * [1] Analogous to http://www.iana.org/go/rfc6996
