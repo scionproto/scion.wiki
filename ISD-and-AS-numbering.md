@@ -35,6 +35,7 @@ In order to provide easy comparison with BGP AS numbers, any AS number in the BG
 | `ff00:0:0/32` | 65535 | Reserved for documentation and test/sample code [0]. |
 | `ffaa:0:0/24` | ~16.8 mil | Reserved for Private Use [1]. They can be used for testing/private deployments. |
 | `ffff:ffff:ffff` | 1 | Reserved. |
+
 The rest of the space is currently unallocated.
 
 * [0] Analogous to http://www.iana.org/go/rfc5398
