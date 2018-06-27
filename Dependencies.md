@@ -6,4 +6,4 @@
 
 ### Python packages
 - List of [Python dependencies](https://github.com/scionproto/scion/blob/master/env/pip3/requirements.txt)
-- [Licenses](https://github.com/scionproto/scion/blob/master/env/pip3/licenses.txt)
+- [Licenses](https://github.com/scionproto/scion/blob/master/env/pip3/licenses)
