@@ -17,8 +17,8 @@ Files should be structured as follows:
 5. main method and everything that is called from it in order of calling
 6. type declarations as described below
 
-For each type(struct/interface) we have the following structure:
-1. interface implementation assertions (not relevant here)
+For each non-interface type we have the following structure:
+1. interface implementation assertions (if applicable)
 2. type declaration
 3. constructor(s) for the type
 4. type methods
