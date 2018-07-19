@@ -26,4 +26,4 @@ For each non-interface type we have the following structure:
 
 
 ## Specialities
-goroutines should always call `log.LogPanicAndExit()` as a first statement.
+goroutines should always call `defer log.LogPanicAndExit()` as a first statement.
