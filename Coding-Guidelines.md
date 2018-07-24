@@ -24,6 +24,24 @@ For each non-interface type we have the following structure:
 4. type methods
 5. anything else (in order of appearance in above code)
 
+### Imports
+Imports are grouped (separated by empty line) in the following order: 
+* standard lib
+* thirdparty packages 
+* our packages
+
+Within each group the imports are alphabetically sorted.
+
+### Function declaration over multiple lines
+If a function declaration uses more than 1 line the first line should be empty:
+```go
+func usingMultipleLines(
+	args string) error {
+
+	// start the code here
+}
+```
+
 
 ## Specialities
 goroutines should always call `defer log.LogPanicAndExit()` as a first statement.
