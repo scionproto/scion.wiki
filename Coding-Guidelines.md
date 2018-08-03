@@ -45,3 +45,8 @@ func usingMultipleLines(
 
 ## Specialities
 goroutines should always call `defer log.LogPanicAndExit()` as a first statement.
+
+## Logging
+* Make sure you use the scion logging, i.e. import `"github.com/scionproto/scion/go/lib/log"`
+* Do not use `log.Root().New(...)` use New directly: `log.New(...)`
+* An empty `log.New()` has no impact and should be omitted.
