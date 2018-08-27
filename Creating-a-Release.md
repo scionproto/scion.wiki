@@ -1,0 +1,1 @@
+Create a new release on Github according the [versioning scheme](https://github.com/scionproto/scion/wiki/versioning). Make sure to copy in all the commit messages for the release summary (`git log --oneline v<old>...v<new>`).
