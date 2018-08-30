@@ -41,7 +41,18 @@ func usingMultipleLines(
 	// start the code here
 }
 ```
+## Naming
+We use strict camel-casing. We also camel-case initialisms (contrary to [golang codereview comments](https://github.com/golang/go/wiki/CodeReviewComments#initialisms)) since many initialisms in capital could lead to confusing names.
+Examples:
+* `ifId` and `IfId`
+* `hpCfgId` and `HpCfgId`
 
+### Abbreviations
+For variable names common abbreviations should be preferred to full names, if they are clear from the context, or used across the codebase.
+Examples:
+* `Seg` instead of `Segment`
+* `Msger` instead of `Messenger`
+* `Sync` instead of `Synchronization`
 
 ## Specialities
 goroutines should always call `defer log.LogPanicAndExit()` as a first statement.
