@@ -22,4 +22,4 @@ Control Plane|30242 - 30251
 Monitoring|30442 - 30451
 Data Plane*|30043 - 30052
 
-* This includes both links to other BRs as well as the AS-internal listening port
+\* This includes both links to other BRs as well as the AS-internal listening port
