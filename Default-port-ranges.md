@@ -12,7 +12,6 @@ Beacon|30252|30452
 Path|30253|30453
 Certificate|30254|30454
 SCIONd|30255|30455
-Discovery|30256|30456
 
 ## Border Routers
 
