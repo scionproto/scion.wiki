@@ -4,13 +4,15 @@ SCION infrastucture elements use assorted well-known ports for communication, ei
 
 The dispatcher should always listen on port 30041. It typically has no monitoring port (this may change at some later date).
 
-## Beacon, Path and Certificate servers
+## Base services (BS, PS, CS etc)
 
 Element|Control Plane|Monitoring
 -------|-------------|----------
 Beacon|30252|30452
 Path|30253|30453
-Certifcate|30254|30454
+Certificate|30254|30454
+SCIONd|30255|30455
+Discovery|30256|30456
 
 # Border Routers
 
