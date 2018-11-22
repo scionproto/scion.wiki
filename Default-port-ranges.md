@@ -14,7 +14,7 @@ Certificate|30254|30454
 SCIONd|30255|30455
 Discovery|30256|30456
 
-# Border Routers
+## Border Routers
 
 Border routers are more complex, in that they have control plane ports, data plane ports internally and ports for talking to other Border routers. Also, in some cases, more than one BR may be running on a given machine, so BRs use port ranges for different purposes. Deployments should always start with the lowest ports and use them in sequence (no gaps).
 
