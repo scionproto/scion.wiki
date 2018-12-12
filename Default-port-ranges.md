@@ -24,3 +24,11 @@ Monitoring|30442 - 30451
 Data Plane*|30043 - 30052
 
 \* This includes both links to other BRs as well as the AS-internal listening port
+
+## SIG
+
+Control Plane|30256
+Monitoring|30456
+Data Plane*|30053
+
+\* This is the encapsulated traffic between SIGs.
