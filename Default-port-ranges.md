@@ -26,7 +26,8 @@ Data Plane*|30043 - 30052
 \* This includes both links to other BRs as well as the AS-internal listening port
 
 ## SIG
-
+Purpose|Port
+-------|----------
 Control Plane|30256
 Monitoring|30456
 Data Plane*|30053
