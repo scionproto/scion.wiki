@@ -1,8 +1,15 @@
-SCION infrastucture elements use assorted well-known ports for communication, either directly on the host's IP stack (e.g. Prometheus monitoring) or via the dispatcher (SCION control plane traffic). To make things more consistent, actual deployments should default to these ports:
+SCION infrastucture elements use assorted well-known ports for communication, either directly on the host's IP stack (e.g. Prometheus monitoring) or via the dispatcher (SCION control plane traffic). To make things more consistent, actual deployments should default to the ports below.
+
+The scheme uses `300XX` ports for data-plane, `302XX` for control-plane, and `304XX` for monitoring. For example, to get the dispatcher's monitoring port, add 400 to its data-plane port (`30041`), giving `30441`.
 
 ## Dispatcher
 
-The dispatcher should always listen on port 30041. It typically has no monitoring port (this may change at some later date).
+Purpose|Port
+-------|----------
+Data Plane|30041
+Monitoring|30446
+
+The dispatcher is unusual in that it has no control-plane functionality.
 
 ## Base services (BS, PS, CS etc)
 
