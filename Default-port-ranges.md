@@ -28,7 +28,7 @@ Purpose|Port Range
 -------|----------
 Control Plane|30242 - 30251
 Monitoring|30442 - 30451
-Data Plane*|30043 - 30052
+Data Plane*|30042 - 30051
 
 \* This includes both links to other BRs as well as the AS-internal listening port
 
@@ -37,6 +37,6 @@ Purpose|Port
 -------|----------
 Control Plane|30256
 Monitoring|30456
-Data Plane*|30053
+Data Plane*|30056
 
 \* This is the encapsulated traffic between SIGs.
