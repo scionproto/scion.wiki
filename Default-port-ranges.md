@@ -7,7 +7,7 @@ The scheme uses `300XX` ports for data-plane, `302XX` for control-plane, and `30
 Purpose|Port
 -------|----------
 Data Plane|30041
-Monitoring|30446
+Monitoring|30441
 
 The dispatcher is unusual in that it has no control-plane functionality.
 
