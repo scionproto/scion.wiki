@@ -25,3 +25,15 @@ for src in bazel-genfiles/go/proto/*; do ln -s ../../$src go/proto/`basename $sr
 ### How do I fix my editor not finding symbols?
 
 See previous question.
+
+### How do I investigate a test that is failing only when run with Bazel?
+
+To stress test a flaky test:
+```
+bazel test --runs_per_test=100 //go/your/package/name:go_default_test
+```
+
+To enable detailed  Goconvey output in Bazel tests:
+```
+bazel test --runs_per_test=100 //go/your/package/name:go_default_test --test_arg=-convey-story
+```
