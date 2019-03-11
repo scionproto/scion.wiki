@@ -11,8 +11,9 @@ go get -u github.com/bazelbuild/bazel-gazelle/cmd/gazelle
 Then run:
 
 ```
-gazelle update go/lib/your/package/path
+gazelle -index=false -external=external update go/lib/your/package/path
 ```
+(`-index=false -external=external` is to make sure that gazelle uses the `@..` importing and not `//vendor`)
 
 ### How do I fix undefined symbol errors?
 
