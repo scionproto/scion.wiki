@@ -38,3 +38,9 @@ To enable detailed  Goconvey output in Bazel tests:
 ```
 bazel test --runs_per_test=100 //go/your/package/name:go_default_test --test_arg=-convey-story
 ```
+
+### Why does x depend on y?
+
+```
+bazel query "somepath(//foo:foo, third_party/zlib:zlibonly)"
+```
