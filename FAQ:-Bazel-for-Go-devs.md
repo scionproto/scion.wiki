@@ -11,7 +11,7 @@ go get -u github.com/bazelbuild/bazel-gazelle/cmd/gazelle
 Then run:
 
 ```
-gazelle -index=false -external=external update go/lib/your/package/path
+gazelle update -index=false -external=external go/lib/your/package/path
 ```
 (`-index=false -external=external` is to make sure that gazelle uses the `@..` importing and not `//vendor`)
 
