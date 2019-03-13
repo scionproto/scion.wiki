@@ -53,4 +53,4 @@ Go tools require that mock files be on the Go path. To fix this create symlinks 
 tools/linkfarm.sh create
 ```
 
-Please read the caveats in the file before using the script.
+Please read the caveats in the file before using it.
