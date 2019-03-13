@@ -48,6 +48,9 @@ bazel query "somepath(//foo:foo, third_party/zlib:zlibonly)"
 ### Mocked symbols are not found when using go tools. How do I fix this?
 
 Go tools require that mock files be on the Go path. To fix this create symlinks by running:
+
 ```
-tools/mocks.sh
+tools/linkfarm.sh create
 ```
+
+Please read the caveats in the file before using the script.
