@@ -15,6 +15,12 @@ gazelle update -index=false -external=external go/lib/your/package/path
 ```
 (`-index=false -external=external` is to make sure that gazelle uses the `@..` importing and not `//vendor`)
 
+### How do I add a new external dependency to the `WORKSPACE`
+```
+gazelle update-repos github.com/your/repo
+````
+[gazelle update-repos (doc)](https://github.com/bazelbuild/bazel-gazelle#update-repos)
+
 ### How do I fix undefined symbol errors?
 
 Undefined symbols might be caused by missing auto-generated files. By default, auto-generated files go into `bazel-genfiles`; symbolic links need to created on the GOPATH for all the files in there. To do this, from the root of the project run:
