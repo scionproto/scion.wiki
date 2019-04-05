@@ -9,16 +9,10 @@ go get -u github.com/bazelbuild/bazel-gazelle/cmd/gazelle
 ```
 
 Then run:
-Since https://github.com/scionproto/scion/commit/9a8e66faff8f05a45a26dcec47391875b55d009b
+
 ```
 make gazelle
 ```
-
-Before:
-```
-gazelle update -index=false -external=external go/lib/your/package/path
-```
-(`-index=false -external=external` is to make sure that gazelle uses the `@..` importing and not `//vendor`)
 
 ### How do I add a new external dependency to the `WORKSPACE`
 ```
