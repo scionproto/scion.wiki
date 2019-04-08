@@ -50,12 +50,6 @@ bazel test --runs_per_test=100 //go/your/package/name:go_default_test --test_arg
 bazel query "somepath(//foo:foo, third_party/zlib:zlibonly)"
 ```
 
-### Mocked symbols are not found when using go tools. How do I fix this?
+### How do I add a mock?
 
-Go tools require that mock files be on the Go path. To fix this create symlinks by running:
-
-```
-tools/linkfarm.sh create
-```
-
-Please read the caveats in the file before using it.
+Add the package name and type you want to mock to `tools/gomocks`, and then run the script.
