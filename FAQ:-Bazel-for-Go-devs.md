@@ -52,4 +52,4 @@ bazel query "somepath(//foo:foo, third_party/zlib:zlibonly)"
 
 ### How do I add a mock?
 
-Add the package name and type you want to mock to `tools/gomocks`, and then run the script.
+Add the package name and type you want to mock to `tools/gomocks`, and then run the script. Mock generation is not yet managed by Bazel, so you need to have `mockgen` installed locally (`go get github.com/golang/mock/gomock; go install github.com/golang/mock/mockgen`).
