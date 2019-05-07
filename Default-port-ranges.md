@@ -18,7 +18,7 @@ Element|Control Plane|QUIC CP|Monitoring|
 Beacon|30252|30352|30452
 Path|30253|30353|30453
 Certificate|30254|30354|30454
-SCIONd|30255|30355|30455
+SCIONd|30255|N/A|30455
 
 ## Border Routers
 
