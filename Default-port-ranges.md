@@ -13,8 +13,8 @@ The dispatcher is unusual in that it has no control-plane functionality.
 
 ## Base services (BS, PS, CS etc)
 
-Element|Control Plane|QUIC Socket|Monitoring|
--------|-------------|-----------|----------|
+Element|Control Plane|QUIC CP|Monitoring|
+-------|-------------|-------|----------|
 Beacon|30252|30352|30452
 Path|30253|30353|30453
 Certificate|30254|30354|30454
