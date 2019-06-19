@@ -17,7 +17,11 @@ make gazelle
 ### How do I add a new external dependency to the `WORKSPACE`
 ```
 gazelle update-repos github.com/your/repo
-````
+```
+or via bazel:
+```
+bazel run //:gazelle -- update-repos github.com/your/repo
+```
 [gazelle update-repos (doc)](https://github.com/bazelbuild/bazel-gazelle#update-repos)
 
 ### How do I fix undefined symbol errors?
