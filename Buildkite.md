@@ -6,5 +6,5 @@ We currently run two pipelines on Buildkite:
 # Starting Acceptance tests from PR
 Our builds have a step called: *Print curl command to trigger acceptance tests* this step prints instructions on how to trigger the acceptance test pipeline through curl with accesstoken or manually.
 
-# Reduced number of acceptance tests
+## Select acceptance tests
 You can specify the acceptance tests you'd like to run. E.g. set `ACCEPTANCE_TEST="br"` as a regexp-style environment variable on the user interface or curl command.
