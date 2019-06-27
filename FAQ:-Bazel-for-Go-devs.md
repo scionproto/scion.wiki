@@ -57,3 +57,26 @@ bazel query "somepath(//foo:foo, third_party/zlib:zlibonly)"
 ### How do I add a mock?
 
 Add the package name and type you want to mock to `tools/gomocks`, and then run the script. Mock generation is not yet managed by Bazel, so you need to have `mockgen` installed locally (`go get github.com/golang/mock/gomock; go install github.com/golang/mock/mockgen`).
+
+### Error `BUILD file not found on package path and referenced by '//:fetch'` during base image build
+Assume you have a dependency in the `WORKSPACE` like this:
+```py
+go_repository(
+    name = "com_github_buildkite_go_buildkite",
+    commit = "568b6651b687ccf6893ada08086ce58b072538b6",
+    importpath = "github.com/buildkite/go-buildkite",
+)
+```
+And you use this in some library and then when you build the base image (as described in https://github.com/scionproto/scion/wiki/How-to-build-a-new-SCION-base-image-for-CI) you have the following error:
+```
+ERROR: /home/scion/go/src/github.com/scionproto/scion/BUILD.bazel:9:1: no such package '@com_github_buildkite_go_buildkite//': BUILD file not found on package path and referenced by '//:fetch'
+ERROR: Evaluation of query "deps(//:fetch)" failed: errors were encountered while computing transitive closure
+The command '/bin/sh -c set -ex ;     tools/fetch.sh > BUILD.bazel ;     bazel fetch --noshow_progress //:fetch 2>&1 ;     rm -rf /home/scion/.cache/bazel/_bazel_scion/*/external/*/\.git ;     sudo tar czf /scioncache/bazel.tar.gz --owner=scion -C ~ .cache/bazel;     sudo rm -r ~/.cache/bazel;     sudo rm -r ./*' returned a non-zero code: 2
+```
+This is because the main directory of the repository doesn't contain any go file, so gazelle will only generate `BUILD.bazel` files in sub-directories. You can instruct the fetcher tool to explicitly look into a sub-directory by indicating it with a comment on the import path:
+```py
+go_repository(
+    ...
+    importpath = "github.com/buildkite/go-buildkite", # buildkite
+)
+```
