@@ -16,6 +16,8 @@ curl -X POST -H "Authorization: Bearer ${ACCEPTANCE_ACCESS_TOKEN}" "https://api.
       "TAG": "3315"
     }
 }'
+
+An alternative is to start a new build in the buildkite ui with branch /refs/pull/${PR_NUMBER}/head and environment TAG=${BUILDNUMBER} where buildnumber is the buildkite buildnumber of a build of scion against which to run the acceptance tests.
 ```
 
 ## Select subset of acceptance tests
