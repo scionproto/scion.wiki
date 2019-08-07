@@ -59,6 +59,7 @@ bazel query "somepath(//foo:foo, third_party/zlib:zlibonly)"
 Add the package name and type you want to mock to `tools/gomocks`, and then run the script. Mock generation is not yet managed by Bazel, so you need to have `mockgen` installed locally (`go get github.com/golang/mock/gomock; go install github.com/golang/mock/mockgen`).
 
 ### Error `BUILD file not found on package path and referenced by '//:fetch'` during base image build
+
 Assume you have a dependency in the `WORKSPACE` like this:
 ```py
 go_repository(
