@@ -31,7 +31,7 @@ In order to provide easy comparison with BGP AS numbers, any AS number in the BG
 | 0 | 1 | The wildcard AS. |
 | 1 - 4294967295 (~`0:0:0/16`) | ~4.3 bil | 32-bit BGP AS numbers [2], formatted as decimal. If a BGP AS deploys SCION, it has the same AS number for both BGP and SCION. |
 | `1:0:0` | 1 | Reserved. |
-| `2:0:0/16` | ~4.3 bil | Public SCION-only ASes (i.e. ASes that are created for SCION, and aren’t existing BGP ASes). |
+| `2:0:0/16` | ~4.3 bil | Public SCION-only ASes (i.e. ASes that are created for SCION, and aren’t existing BGP ASes). They should be allocated in ascending order, without gaps and "vanity" numbers. |
 | `ff00:0:0/32` | 65535 | Reserved for documentation and test/sample code [0]. |
 | `ffaa:0:0/24` | ~16.8 mil | Reserved for Private Use [1]. They can be used for testing/private deployments. |
 | `ffff:ffff:ffff` | 1 | Reserved. |
