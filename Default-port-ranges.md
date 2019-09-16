@@ -13,12 +13,24 @@ The dispatcher is unusual in that it has no control-plane functionality.
 
 ## Base services (BS, PS, CS etc)
 
-Element|Control Plane|QUIC CP|Monitoring|
--------|-------------|-------|----------|
-Beacon|30252|30352|30452
-Path|30253|30353|30453
-Certificate|30254|30354|30454
-SCIONd|30255|N/A|30455
+Element|Control Plane|Monitoring|
+-------|-------------|----------|
+Beacon|30252|30452
+Path|30253|30453
+Certificate|30254|30454
+
+## Sciond
+Purpose|Port
+-------|----------
+Control Plane|30255
+Monitoring|30455
+
+## Discovery service
+This may not be a true "service", its role can be fulfilled by a simple static web server. See [here](https://godoc.org/github.com/scionproto/scion/go/lib/discovery) for a description of the API.
+
+Purpose|Port
+-------|----------
+HTTPS|3041
 
 ## Border Routers
 
