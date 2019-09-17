@@ -61,3 +61,6 @@ goroutines should always call `defer log.LogPanicAndExit()` as a first statement
 * Make sure you use the scion logging, i.e. import `"github.com/scionproto/scion/go/lib/log"`
 * Do not use `log.Root().New(...)` use New directly: `log.New(...)`
 * An empty `log.New()` has no impact and should be omitted.
+
+## Error messages
+Error strings should not be capitalized (unless beginning with proper nouns or acronyms) or end with punctuation, since they are usually printed following other context. For more details see: [golang code review error-strings](https://github.com/golang/go/wiki/CodeReviewComments#error-strings)
