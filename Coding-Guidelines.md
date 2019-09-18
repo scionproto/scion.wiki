@@ -42,10 +42,7 @@ func usingMultipleLines(
 }
 ```
 ## Naming
-We use strict camel-casing. We also camel-case initialisms (contrary to [golang codereview comments](https://github.com/golang/go/wiki/CodeReviewComments#initialisms)) since many initialisms in capital could lead to confusing names.
-Examples:
-* `ifId` and `IfId`
-* `hpCfgId` and `HpCfgId`
+Code must adhere to [golang codereview comments](https://github.com/golang/go/wiki/CodeReviewComments#initialisms).
 
 ### Abbreviations
 For variable names common abbreviations should be preferred to full names, if they are clear from the context, or used across the codebase.
