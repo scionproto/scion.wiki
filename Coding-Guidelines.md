@@ -42,7 +42,7 @@ func usingMultipleLines(
 }
 ```
 ## Naming
-Code must adhere to [golang codereview comments](https://github.com/golang/go/wiki/CodeReviewComments#initialisms).
+Code must adhere to [golang codereview comments](https://github.com/golang/go/wiki/CodeReviewComments#initialisms) for initialisms.
 
 ### Abbreviations
 For variable names common abbreviations should be preferred to full names, if they are clear from the context, or used across the codebase.
