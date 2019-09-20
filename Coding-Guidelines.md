@@ -4,9 +4,9 @@ In order to create a coherent code base, we decided to follow the [Google Style 
 It is also recommended to run [PyLint](http://www.pylint.org/) over your code. There are PyLint plugins for probably every major IDE/Editor. I myself use the [PyDev](http://pydev.org/) plugin for Eclipse that comes with PyLint pre-configured. PyLint tends to be more rigorous than the Google Style Guide, so use your own judgement whether to follow a recommendation. Ideally you should aim for a PyLint rating >= 9 for your code.
 
 # Go
-Generally the code should be formatted with `gofmt`
+Generally the code should be formatted with `gofmt` (checked by CI)
 
-Max line width: 100
+Max line width: 100 (check by CI via `lll`)
 
 ## Structure
 Files should be structured as follows:
@@ -24,7 +24,7 @@ For each non-interface type we have the following structure:
 4. type methods
 5. anything else (in order of appearance in above code)
 
-### Imports
+### Imports (checked by CI)
 Imports are grouped (separated by empty line) in the following order: 
 * standard lib
 * thirdparty packages 
@@ -52,7 +52,7 @@ Examples:
 * `Sync` instead of `Synchronization`
 
 ## Specialities
-goroutines should always call `defer log.LogPanicAndExit()` as a first statement.
+goroutines should always call `defer log.LogPanicAndExit()` as a first statement. (checked by CI)
 
 ## Logging
 * Make sure you use the scion logging, i.e. import `"github.com/scionproto/scion/go/lib/log"`
