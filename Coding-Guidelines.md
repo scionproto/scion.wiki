@@ -57,6 +57,9 @@ goroutines should always call `defer log.LogPanicAndExit()` as a first statement
 ## Logging
 * Make sure you use the scion logging, i.e. import `"github.com/scionproto/scion/go/lib/log"`
 * Do not use `log.Root().New(...)` use New directly: `log.New(...)`
+* Keys should be snake case; use `log.Debug("msg", "some_key", "foo")` instead of `log.Debug("msg", "someKey", "foo")` or other variants
+* Try to not repeat key-value pairs in logging calls that are close-by; derive a new logging context instead (e.g., if multiple logging calls refer to a `"request"` for `"Foo"`, create a sublogger with this context by calling `newLogger = parentLogger.New("request", "Foo")` and then use `newLogger.Debug("x")`)
+* If multiple logging lines need to be correlated for debugging, consider adding a debugging ID to them via `util.GetDebugID`. Usually this is done together with the sub-logger pattern in the previous bullet.
 * An empty `log.New()` has no impact and should be omitted.
 
 ## Error messages
