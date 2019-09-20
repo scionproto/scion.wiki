@@ -60,6 +60,16 @@ Add the package name and type you want to mock to `tools/gomocks`, and then run 
 
 Make sure that the version of `mockgen` you've installed matches the version of `gomock` as specified in the `WORKSPACE` file.
 
+To re-generate all mocks run:
+
+`make mocks`
+
+You can also only generate certain packages by setting a env var:
+
+`PKG_MATCHER=svc make mocks`
+
+This generates only packages that contain `svc` in the import path.
+
 ### Error `BUILD file not found on package path and referenced by '//:fetch'` during base image build
 
 Assume you have a dependency in the `WORKSPACE` like this:
