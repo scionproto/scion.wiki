@@ -64,3 +64,6 @@ goroutines should always call `defer log.LogPanicAndExit()` as a first statement
 
 ## Error messages
 Error strings should not be capitalized (unless beginning with proper nouns or acronyms) or end with punctuation, since they are usually printed following other context. For more details see: [golang code review error-strings](https://github.com/golang/go/wiki/CodeReviewComments#error-strings)
+
+## Metrics
+For metrics implementation, see https://github.com/scionproto/scion/blob/master/doc/Metrics.md
