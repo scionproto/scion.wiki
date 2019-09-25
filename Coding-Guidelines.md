@@ -5,7 +5,7 @@ It is also recommended to run [PyLint](http://www.pylint.org/) over your code. T
 
 # Go
 
-Unless specified otherwise below, stick to golang's [CodeReviewComments](https://github.com/golang/go/wiki/CodeReviewComments#in-band-errors).
+Unless specified otherwise below, stick to golang's [CodeReviewComments](https://github.com/golang/go/wiki/CodeReviewComments).
 
 Generally the code should be formatted with `gofmt` (checked by CI)
 
