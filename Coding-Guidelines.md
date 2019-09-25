@@ -4,6 +4,9 @@ In order to create a coherent code base, we decided to follow the [Google Style 
 It is also recommended to run [PyLint](http://www.pylint.org/) over your code. There are PyLint plugins for probably every major IDE/Editor. I myself use the [PyDev](http://pydev.org/) plugin for Eclipse that comes with PyLint pre-configured. PyLint tends to be more rigorous than the Google Style Guide, so use your own judgement whether to follow a recommendation. Ideally you should aim for a PyLint rating >= 9 for your code.
 
 # Go
+
+Unless specified otherwise below, stick to golang's [CodeReviewComments](https://github.com/golang/go/wiki/CodeReviewComments#in-band-errors).
+
 Generally the code should be formatted with `gofmt` (checked by CI)
 
 Max line width: 100 (check by CI via `lll`)
@@ -41,8 +44,6 @@ func usingMultipleLines(
 	// start the code here
 }
 ```
-## Naming
-Code must adhere to [golang codereview comments](https://github.com/golang/go/wiki/CodeReviewComments#initialisms) for initialisms.
 
 ### Abbreviations
 For variable names common abbreviations should be preferred to full names, if they are clear from the context, or used across the codebase.
@@ -61,9 +62,6 @@ goroutines should always call `defer log.LogPanicAndExit()` as a first statement
 * Try to not repeat key-value pairs in logging calls that are close-by; derive a new logging context instead (e.g., if multiple logging calls refer to a `"request"` for `"Foo"`, create a sublogger with this context by calling `newLogger = parentLogger.New("request", "Foo")` and then use `newLogger.Debug("x")`)
 * If multiple logging lines need to be correlated for debugging, consider adding a debugging ID to them via `util.GetDebugID`. Usually this is done together with the sub-logger pattern in the previous bullet.
 * An empty `log.New()` has no impact and should be omitted.
-
-## Error messages
-Error strings should not be capitalized (unless beginning with proper nouns or acronyms) or end with punctuation, since they are usually printed following other context. For more details see: [golang code review error-strings](https://github.com/golang/go/wiki/CodeReviewComments#error-strings)
 
 ## Metrics
 For metrics implementation, see https://github.com/scionproto/scion/blob/master/doc/Metrics.md
