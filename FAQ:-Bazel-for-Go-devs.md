@@ -5,7 +5,12 @@ A collection of stuff on how to write Go code in the Bazel build env.
 You need to have the `gazelle` CLI tool installed:
 
 ```
-go get -u github.com/bazelbuild/bazel-gazelle/cmd/gazelle
+mkdir -p ~/go/src/github.com/bazelbuild/
+cd ~/go/src/github.com/bazelbuild/
+git clone https://github.com/bazelbuild/bazel-gazelle
+cd bazel-gazelle
+git checkout 0.17.0
+go install ./cmd/gazelle
 ```
 
 Then run:
