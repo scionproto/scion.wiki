@@ -12,7 +12,7 @@ cd bazel-gazelle
 git checkout 0.17.0
 go install ./cmd/gazelle
 ```
-
+(adjust for your `$GOPATH`, and the version of gazelle in [/WORKSPACE](/scionproto/scion/tree/master/WORKSPACE)).
 Then run:
 
 ```
