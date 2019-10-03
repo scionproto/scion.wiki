@@ -9,7 +9,7 @@
 
 - **e2e_integration**:
   - **frequency**: very infrequent
-  - **issues**: [3125](../issues/3125), [1390](../issues/1390)
-  - **summary**: SIG has only one path when the local BR is shutdown.
-    Path manager and sciond also have one path cached and will only fetch 
-    after the query interval because they do not see any revocation.
+  - **issues**: [3050](../issues/3050)
+  - **summary**: The BR hangs if it receives a non-recoverable error.
+    It usually is `err="write udp 127.0.0.40:50000: sendmmsg: operation not permitted"`
+    
