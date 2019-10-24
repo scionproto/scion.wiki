@@ -14,4 +14,11 @@
   - **summary**: The BR hangs if it receives a non-recoverable error.
     It usually is `err="write udp 127.0.0.40:50000: sendmmsg: operation not permitted"`
   - **quick refute**: `grep -Ril "sendmmsg: operation not permitted" logs` returns no result
-    
+
+- ** periodic unit-tests failing
+  - **frequency**: tbd
+  - **issues**: [3267](../issues/3267)
+  - **summary**: Just timeout
+  - **quick refute**: 
+
+  
