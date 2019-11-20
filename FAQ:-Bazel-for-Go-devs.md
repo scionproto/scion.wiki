@@ -91,10 +91,14 @@ ERROR: /home/scion/go/src/github.com/scionproto/scion/BUILD.bazel:9:1: no such p
 ERROR: Evaluation of query "deps(//:fetch)" failed: errors were encountered while computing transitive closure
 The command '/bin/sh -c set -ex ;     tools/fetch.sh > BUILD.bazel ;     bazel fetch --noshow_progress //:fetch 2>&1 ;     rm -rf /home/scion/.cache/bazel/_bazel_scion/*/external/*/\.git ;     sudo tar czf /scioncache/bazel.tar.gz --owner=scion -C ~ .cache/bazel;     sudo rm -r ~/.cache/bazel;     sudo rm -r ./*' returned a non-zero code: 2
 ```
-This is because the main directory of the repository doesn't contain any go file, so gazelle will only generate `BUILD.bazel` files in sub-directories. You can instruct the fetcher tool to explicitly look into a sub-directory by indicating it with a comment on the import path:
-```py
-go_repository(
-    ...
-    importpath = "github.com/buildkite/go-buildkite", # buildkite
-)
+This is because the main directory of the repository doesn't contain any go file, so gazelle will only generate `BUILD.bazel` files in sub-directories. You can instruct the fetcher tool to explicitly look into a sub-directory by indicating it with a case in the fetcher tool (`tools/fetch.sh`):
+```bash
+extra_import() {
+    case "$1" in
+         ...
+        com_github_buildkite_go_buildkite)
+            echo "buildkite" ;;
+          ...
+    esac
+}
 ```
