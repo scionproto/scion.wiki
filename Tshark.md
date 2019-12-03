@@ -1,4 +1,4 @@
-Instructions for installing tshark with SCION plugin can be found [here](https://netsec-ethz.github.io/scion-tutorials/scion_tricks/wireshark/).
+Instructions for installing tshark with SCION plugin can be found [here](https://docs.scionlab.org/content/tools/wireshark.html).
 
 An example of how to use tshark to inspect SCION packets:
 
