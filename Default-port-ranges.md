@@ -19,7 +19,7 @@ Beacon|30252|30452
 Path|30253|30453
 Certificate|30254|30454
 
-## Sciond
+## SCIOND
 Purpose|Port
 -------|----------
 Control Plane|30255
