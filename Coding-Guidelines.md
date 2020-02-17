@@ -1,7 +1,6 @@
 # Python
-In order to create a coherent code base, we decided to follow the [Google Style Guide for Python](https://google-styleguide.googlecode.com/svn/trunk/pyguide.html).
 
-It is also recommended to run [PyLint](http://www.pylint.org/) over your code. There are PyLint plugins for probably every major IDE/Editor. I myself use the [PyDev](http://pydev.org/) plugin for Eclipse that comes with PyLint pre-configured. PyLint tends to be more rigorous than the Google Style Guide, so use your own judgement whether to follow a recommendation. Ideally you should aim for a PyLint rating >= 9 for your code.
+We follow the [Google Style Guide for Python](https://google.github.io/styleguide/pyguide.html).
 
 # Go
 
