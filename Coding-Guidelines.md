@@ -64,3 +64,11 @@ goroutines should always call `defer log.LogPanicAndExit()` as a first statement
 
 ## Metrics
 For metrics implementation, see https://github.com/scionproto/scion/blob/master/doc/Metrics.md
+
+# JSON
+
+Property names must be ASCII snake_case.
+
+# TOML
+
+Keys must be ASCII snake_case.
