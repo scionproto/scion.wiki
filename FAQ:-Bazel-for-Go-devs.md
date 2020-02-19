@@ -74,31 +74,3 @@ You can also only generate certain packages by setting a env var:
 `PKG_MATCHER=svc make mocks`
 
 This generates only packages that contain `svc` in the import path.
-
-### Error `BUILD file not found on package path and referenced by '//:fetch'` during base image build
-
-Assume you have a dependency in the `WORKSPACE` like this:
-```py
-go_repository(
-    name = "com_github_buildkite_go_buildkite",
-    commit = "568b6651b687ccf6893ada08086ce58b072538b6",
-    importpath = "github.com/buildkite/go-buildkite",
-)
-```
-And you use this in some library and then when you build the base image (as described in https://github.com/scionproto/scion/wiki/How-to-build-a-new-SCION-base-image-for-CI) you have the following error:
-```
-ERROR: /home/scion/go/src/github.com/scionproto/scion/BUILD.bazel:9:1: no such package '@com_github_buildkite_go_buildkite//': BUILD file not found on package path and referenced by '//:fetch'
-ERROR: Evaluation of query "deps(//:fetch)" failed: errors were encountered while computing transitive closure
-The command '/bin/sh -c set -ex ;     tools/fetch.sh > BUILD.bazel ;     bazel fetch --noshow_progress //:fetch 2>&1 ;     rm -rf /home/scion/.cache/bazel/_bazel_scion/*/external/*/\.git ;     sudo tar czf /scioncache/bazel.tar.gz --owner=scion -C ~ .cache/bazel;     sudo rm -r ~/.cache/bazel;     sudo rm -r ./*' returned a non-zero code: 2
-```
-This is because the main directory of the repository doesn't contain any go file, so gazelle will only generate `BUILD.bazel` files in sub-directories. You can instruct the fetcher tool to explicitly look into a sub-directory by indicating it with a case in the fetcher tool (`tools/fetch.sh`):
-```bash
-extra_import() {
-    case "$1" in
-         ...
-        com_github_buildkite_go_buildkite)
-            echo "buildkite" ;;
-          ...
-    esac
-}
-```
