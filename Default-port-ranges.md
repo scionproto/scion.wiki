@@ -15,7 +15,8 @@ The dispatcher is unusual in that it has no control-plane functionality.
 
 Purpose| Protocol | Control Plane|
 -------|----------|--------------|
-Control plane |SCION/UDP|30252
+Control plane (inter-AS) |SCION/UDP|30252
+Control plane (intra-AS) |TCP|TBD
 Monitoring |TCP|30452
 
 
