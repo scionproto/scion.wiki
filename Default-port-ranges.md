@@ -17,7 +17,7 @@ Purpose| Protocol | Control Plane|
 -------|----------|--------------|
 Control plane (inter-AS) |SCION/UDP|30254
 Control plane (intra-AS) |TCP|30254
-Monitoring |TCP|30452
+Monitoring |TCP|30454
 
 
 ## SCIOND
