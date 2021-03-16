@@ -32,7 +32,6 @@ Border routers are more complex, in that they have control plane ports, data pla
 
 Purpose| Protocol | Port Range
 -------|----------|----------
-Control Plane| SCION/UDP | 30242 - 30251
 Monitoring| TCP | 30442 - 30451
 Data Plane*| UDP | 30042 - 30051
 
