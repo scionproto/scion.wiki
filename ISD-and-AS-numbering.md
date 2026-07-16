@@ -9,8 +9,7 @@ ISD numbers are formatted as decimal.
 | 0 | The wildcard ISD. |
 | 1 - 15 | Reserved for documentation and sample code [0]. |
 | 16 - 63 | Private Use [1]. They can be used for testing and private deployments. |
-| 64 - 4094 | Public ISDs. They should be allocated in ascending order, without gaps and "vanity" numbers. |
-| 4095 (2<sup>12</sup>-1) | Reserved. |
+| 64 - 4095 | Public ISDs. They should be allocated in ascending order, without gaps and "vanity" numbers. |
 | 4096 - 65535 | Reserved. |
 
 ## AS numbers
